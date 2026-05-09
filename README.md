@@ -78,3 +78,7 @@ Inspired by Arknights Main Theme EP17.
 Designed by [TO BE FILLED].
 
 Animated by [u202f](https://github.com/u-00a0).
+
+## License
+
+Licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0) License.

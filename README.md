@@ -21,15 +21,15 @@ A Wallpaper Engine web wallpaper inspired by Arknights Main Theme EP17
 
 ## Tech stack
 
-| Concern | Choice |
-|---------|--------|
-| Framework | React 19 + React Compiler |
-| Build | Vite 8 |
-| Language | TypeScript |
-| Package manager | pnpm |
-| Small HUD text layout | @chenglou/pretext |
-| Animation | requestAnimationFrame + custom easing |
-| Background | Native `<video>` / `<img>` (never drawn to Canvas) |
+| Concern               | Choice                                             |
+| --------------------- | -------------------------------------------------- |
+| Framework             | React 19 + React Compiler                          |
+| Build                 | Vite 8                                             |
+| Language              | TypeScript                                         |
+| Package manager       | pnpm                                               |
+| Small HUD text layout | @chenglou/pretext                                  |
+| Animation             | requestAnimationFrame + custom easing              |
+| Background            | Native `<video>` / `<img>` (never drawn to Canvas) |
 
 ## Development
 

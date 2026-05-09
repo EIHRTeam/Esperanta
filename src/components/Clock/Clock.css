@@ -1,0 +1,9 @@
+.clockCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 1920px;
+  height: 1200px;
+  max-width: none;
+  pointer-events: none;
+}

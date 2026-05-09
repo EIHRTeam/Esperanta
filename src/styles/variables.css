@@ -13,12 +13,13 @@
   --shadow-hud: 0 0 24px rgba(117, 255, 164, 0.22);
 
   --font-display:
-    "Avenir Next Condensed", "Arial Narrow", "DIN Condensed", system-ui,
+    "HarmonyOS Sans", "Avenir Next Condensed", "Arial Narrow", "DIN Condensed", system-ui,
     sans-serif;
   --font-body:
-    "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono:
-    "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+    "HarmonyOS Sans", "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-harmony:
+    "HarmonyOS Sans", "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
 
   --stage-width: 1920px;
   --stage-height: 1200px;

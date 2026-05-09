@@ -1,0 +1,44 @@
+.hudText {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  color: #fafaf9;
+  font-family: var(--font-harmony);
+  font-weight: 400;
+  pointer-events: none;
+  text-shadow:
+    0 0 14px rgba(211, 255, 197, 0.12),
+    0 0 30px rgba(122, 255, 100, 0.08);
+}
+
+.hudText__date,
+.hudText__time {
+  position: absolute;
+  display: grid;
+  letter-spacing: 0;
+  line-height: 0.92;
+}
+
+.hudText__date {
+  left: 32px;
+  top: 515px;
+  gap: 16px;
+}
+
+.hudText__month,
+.hudText__day,
+.hudText__time {
+  font-size: 64px;
+  font-weight: 400;
+}
+
+.hudText__day {
+  display: block;
+}
+
+.hudText__time {
+  right: 36px;
+  top: 538px;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}

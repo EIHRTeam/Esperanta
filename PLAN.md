@@ -131,7 +131,7 @@ export const DESIGN = {
   targetHeight: 2400,
   assetScale: 2,
   aspect: 16 / 10,
-} as const
+} as const;
 ```
 
 ### 3.3 16:9 兼容
@@ -329,9 +329,7 @@ webm → mp4 → jpg
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter:
-    brightness(var(--bg-brightness, 1))
-    contrast(var(--bg-contrast, 1))
+  filter: brightness(var(--bg-brightness, 1)) contrast(var(--bg-contrast, 1))
     saturate(var(--bg-saturation, 1));
 }
 ```
@@ -356,7 +354,7 @@ webm → mp4 → jpg
 
 ```ts
 export function getCoverScale(viewportWidth: number, viewportHeight: number) {
-  return Math.max(viewportWidth / DESIGN.width, viewportHeight / DESIGN.height)
+  return Math.max(viewportWidth / DESIGN.width, viewportHeight / DESIGN.height);
 }
 ```
 
@@ -402,15 +400,15 @@ export function getCoverScale(viewportWidth: number, viewportHeight: number) {
 
 ```ts
 export function getClockAngles(date: Date) {
-  const seconds = date.getSeconds()
-  const minutes = date.getMinutes()
-  const hours = date.getHours() % 12
+  const seconds = date.getSeconds();
+  const minutes = date.getMinutes();
+  const hours = date.getHours() % 12;
 
   return {
     second: seconds * 6,
     minute: minutes * 6 + seconds * 0.1,
     hour: hours * 30 + minutes * 0.5 + seconds * (0.5 / 60),
-  }
+  };
 }
 ```
 
@@ -426,9 +424,9 @@ export function getClockAngles(date: Date) {
 实现：
 
 ```ts
-formatDigitalTime(date, mode)
-formatMonth(date)
-formatDay(date)
+formatDigitalTime(date, mode);
+formatMonth(date);
+formatDay(date);
 ```
 
 默认：
@@ -498,9 +496,9 @@ hour:   duration 620ms, overshoot 0.12deg
 
 ```ts
 export function backOut(t: number, overshoot = 1.7) {
-  const clamped = Math.min(1, Math.max(0, t))
-  const x = clamped - 1
-  return 1 + x * x * ((overshoot + 1) * x + overshoot)
+  const clamped = Math.min(1, Math.max(0, t));
+  const x = clamped - 1;
+  return 1 + x * x * ((overshoot + 1) * x + overshoot);
 }
 ```
 
@@ -510,14 +508,14 @@ export function backOut(t: number, overshoot = 1.7) {
 
 ```ts
 export function clockwiseDelta(from: number, to: number) {
-  let delta = (to - from) % 360
-  if (delta < 0) delta += 360
-  return delta
+  let delta = (to - from) % 360;
+  if (delta < 0) delta += 360;
+  return delta;
 }
 
 export function interpolateClockwiseAngle(from: number, to: number, progress: number) {
-  const delta = clockwiseDelta(from, to)
-  return from + delta * progress
+  const delta = clockwiseDelta(from, to);
+  return from + delta * progress;
 }
 ```
 
@@ -535,16 +533,16 @@ export function interpolateClockwiseAngle(from: number, to: number, progress: nu
 
 ```ts
 type ClockHandProps = {
-  src: string
-  targetAngle: number
-  className?: string
-  durationMs: number
-  overshootDeg: number
-  width: number
-  height: number
-  transformOrigin: string
-  zIndex: number
-}
+  src: string;
+  targetAngle: number;
+  className?: string;
+  durationMs: number;
+  overshootDeg: number;
+  width: number;
+  height: number;
+  transformOrigin: string;
+  zIndex: number;
+};
 ```
 
 验收：
@@ -664,27 +662,27 @@ align
 
 ```ts
 export type HudTextLayoutInput = {
-  text: string
-  font: string
-  width: number
-  lineHeight?: number
-  align?: 'left' | 'center' | 'right'
-}
+  text: string;
+  font: string;
+  width: number;
+  lineHeight?: number;
+  align?: "left" | "center" | "right";
+};
 
-export function getTextLayout(input: HudTextLayoutInput): HudTextLayoutResult
+export function getTextLayout(input: HudTextLayoutInput): HudTextLayoutResult;
 
 export function drawHudText(
   ctx: CanvasRenderingContext2D,
   layout: HudTextLayoutResult,
   options: {
-    x: number
-    y: number
-    color: string
-    alpha?: number
-    glow?: number
-    align?: 'left' | 'center' | 'right'
+    x: number;
+    y: number;
+    color: string;
+    alpha?: number;
+    glow?: number;
+    align?: "left" | "center" | "right";
   },
-): void
+): void;
 ```
 
 验收：
@@ -740,21 +738,21 @@ Canvas 不负责：
 默认：
 
 ```ts
-const MAX_DPR = 1.25
-const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
+const MAX_DPR = 1.25;
+const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
 ```
 
 预留质量档位：
 
 ```ts
-export type CanvasQuality = 'low' | 'medium' | 'high' | 'ultra'
+export type CanvasQuality = "low" | "medium" | "high" | "ultra";
 
 export const CANVAS_QUALITY = {
   low: { dpr: 1, particleScale: 0.6, glowScale: 0.25 },
   medium: { dpr: 1.25, particleScale: 0.8, glowScale: 0.33 },
   high: { dpr: 1.5, particleScale: 1, glowScale: 0.5 },
   ultra: { dpr: 2, particleScale: 1.25, glowScale: 0.5 },
-} as const
+} as const;
 ```
 
 第一版默认 `medium`。
@@ -794,25 +792,25 @@ export const CANVAS_QUALITY = {
 
 ```ts
 export type WallpaperSettings = {
-  clockMode: '24h' | '12h'
-  effectIntensity: number
-  backgroundBrightness: number
-  scanlineIntensity: number
-  showDate: boolean
-  showDigitalTime: boolean
-  canvasQuality: 'low' | 'medium' | 'high' | 'ultra'
-}
+  clockMode: "24h" | "12h";
+  effectIntensity: number;
+  backgroundBrightness: number;
+  scanlineIntensity: number;
+  showDate: boolean;
+  showDigitalTime: boolean;
+  canvasQuality: "low" | "medium" | "high" | "ultra";
+};
 
 export function useWallpaperProperties(): WallpaperSettings {
   return {
-    clockMode: '24h',
+    clockMode: "24h",
     effectIntensity: 1,
     backgroundBrightness: 1,
     scanlineIntensity: 1,
     showDate: true,
     showDigitalTime: true,
-    canvasQuality: 'medium',
-  }
+    canvasQuality: "medium",
+  };
 }
 ```
 
@@ -822,8 +820,8 @@ export function useWallpaperProperties(): WallpaperSettings {
 declare global {
   interface Window {
     wallpaperPropertyListener?: {
-      applyUserProperties?: (properties: unknown) => void
-    }
+      applyUserProperties?: (properties: unknown) => void;
+    };
   }
 }
 ```

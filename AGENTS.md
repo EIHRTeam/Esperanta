@@ -63,7 +63,7 @@ export const DESIGN = {
   targetHeight: 2400,
   assetScale: 2,
   aspect: 16 / 10,
-} as const
+} as const;
 ```
 
 关键规则：
@@ -176,15 +176,15 @@ esperanta-3840x2400.webm → esperanta-3840x2400.mp4 → esperanta-3840x2400.jpg
 
 ```ts
 export function getClockAngles(date: Date) {
-  const seconds = date.getSeconds()
-  const minutes = date.getMinutes()
-  const hours = date.getHours() % 12
+  const seconds = date.getSeconds();
+  const minutes = date.getMinutes();
+  const hours = date.getHours() % 12;
 
   return {
     second: seconds * 6,
     minute: minutes * 6 + seconds * 0.1,
     hour: hours * 30 + minutes * 0.5 + seconds * (0.5 / 60),
-  }
+  };
 }
 ```
 
@@ -277,14 +277,14 @@ Pretext 必须封装在 `src/lib/text/` 中，不要让业务组件到处直接�
 
 ```ts
 export type WallpaperSettings = {
-  clockMode: '24h' | '12h'
-  effectIntensity: number
-  backgroundBrightness: number
-  scanlineIntensity: number
-  showDate: boolean
-  showDigitalTime: boolean
-  canvasQuality: 'low' | 'medium' | 'high' | 'ultra'
-}
+  clockMode: "24h" | "12h";
+  effectIntensity: number;
+  backgroundBrightness: number;
+  scanlineIntensity: number;
+  showDate: boolean;
+  showDigitalTime: boolean;
+  canvasQuality: "low" | "medium" | "high" | "ultra";
+};
 ```
 
 最终必须满足：
@@ -357,4 +357,3 @@ pnpm build
 13. 页面隐藏时 RAF 不满速运行。
 14. 16:9 下核心内容留在 safe area。
 15. Wallpaper Engine 可离线加载。
-

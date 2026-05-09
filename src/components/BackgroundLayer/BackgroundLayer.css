@@ -18,9 +18,7 @@
 .backgroundLayer__media {
   object-fit: cover;
   object-position: center center;
-  filter:
-    brightness(var(--bg-brightness, 1))
-    contrast(var(--bg-contrast, 1))
+  filter: brightness(var(--bg-brightness, 1)) contrast(var(--bg-contrast, 1))
     saturate(var(--bg-saturation, 1));
 }
 
@@ -37,11 +35,19 @@
   background:
     radial-gradient(circle at 50% 48%, rgba(24, 95, 56, 0.48), transparent 34%),
     radial-gradient(circle at 50% 50%, rgba(121, 231, 215, 0.09), transparent 25%),
-    linear-gradient(115deg, transparent 0 42%, rgba(145, 255, 173, 0.075) 42% 42.15%, transparent 42.15% 100%),
-    linear-gradient(245deg, transparent 0 45%, rgba(240, 214, 122, 0.055) 45% 45.12%, transparent 45.12% 100%),
+    linear-gradient(
+      115deg,
+      transparent 0 42%,
+      rgba(145, 255, 173, 0.075) 42% 42.15%,
+      transparent 42.15% 100%
+    ),
+    linear-gradient(
+      245deg,
+      transparent 0 45%,
+      rgba(240, 214, 122, 0.055) 45% 45.12%,
+      transparent 45.12% 100%
+    ),
     #020805;
-  filter:
-    brightness(var(--bg-brightness, 1))
-    contrast(var(--bg-contrast, 1))
+  filter: brightness(var(--bg-brightness, 1)) contrast(var(--bg-contrast, 1))
     saturate(var(--bg-saturation, 1));
 }

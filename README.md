@@ -1,75 +1,80 @@
-# React + TypeScript + Vite
+# Esperanta
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Wallpaper Engine web wallpaper inspired by Arknights Main Theme EP17
 
-Currently, two official plugins are available:
+## Visual layers
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Layer 0** — Native 4K video/image background (3840×2400, 16:10)
+- **Layer 1** — Canvas-rendered HUD effects: scanlines, arc trails, particles, noise, glow, depth bars, quadrant labels
+- **Layer 2** — DOM-rendered large typography: month label, date number, HH:mm digital clock, corner labels
+- **Layer 3** — PNG clock hands (hour / minute / second) with mechanical overshoot tick animation
 
-## React Compiler
+## Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **4K 16:10 native** — designed for 3840×2400, logical coordinates at 1920×1200
+- **Mechanical clock hands** — PNG hands tick every second with overshoot rebound easing
+- **Dual text rendering** — large time/date via DOM for sharpness; small HUD labels via Canvas + Pretext for performance
+- **Canvas effects** — scanlines, arc trails, particle drift, noise grain, center glow (low-res offscreen buffer)
+- **16:9 compatible** — core content stays within a 1920×1080 safe area; top/bottom edges may crop
+- **Offline-first** — no external fonts, assets, or network requests at runtime
+- **Performance-aware** — DPR cap, RAF pause on tab hide, no full-screen blur, no per-frame React state
 
-Note: This will impact Vite dev & build performances.
+## Tech stack
 
-## Expanding the ESLint configuration
+| Concern | Choice |
+|---------|--------|
+| Framework | React 19 + React Compiler |
+| Build | Vite 8 |
+| Language | TypeScript |
+| Package manager | pnpm |
+| Small HUD text layout | @chenglou/pretext |
+| Animation | requestAnimationFrame + custom easing |
+| Background | Native `<video>` / `<img>` (never drawn to Canvas) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev       # Start dev server
+pnpm build     # Build for production
+pnpm preview   # Preview production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Wallpaper Engine installation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Run `pnpm build`
+2. Copy the entire `dist/` folder into Wallpaper Engine's web wallpaper directory
+3. Ensure `public/wallpaper/project.json` and `preview.jpg` are present
+4. Select "Esperanta" from Wallpaper Engine's wallpaper list
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The wallpaper runs fully offline — no internet connection required after installation.
+
+## Project structure
+
 ```
+src/
+  app/            # App entry, composition root
+  components/
+    BackgroundLayer/  # Native video/img background
+    CanvasEffects/    # RAF-driven HUD effects
+    Clock/            # PNG hands + overshoot tick
+    HudText/          # DOM large typography
+    SafeFrame/        # 16:10 cover scaling + debug overlay
+  hooks/              # useClockTick, useViewport, etc.
+  lib/
+    clockMath.ts      # Angle calculation, time formatting
+    easing.ts         # backOut easing for overshoot
+    layout.ts         # DESIGN constants, cover scale, safe area
+    text/             # Pretext wrapper — layout, cache, draw
+  styles/             # CSS variables, global reset
+public/
+  wallpaper/          # Wallpaper Engine project.json + preview
+```
+
+## Credits
+
+Inspired by Arknights Main Theme EP17.
+
+Designed by [TO BE FILLED].
+
+Animated by [u202f](https://github.com/u-00a0).

@@ -1,0 +1,33 @@
+:root {
+  --color-void: #020805;
+  --color-panel: #06150e;
+  --color-panel-soft: rgba(7, 34, 22, 0.72);
+  --color-grid: rgba(79, 206, 135, 0.12);
+  --color-line: rgba(116, 236, 157, 0.32);
+  --color-line-strong: rgba(154, 255, 182, 0.62);
+  --color-text: #d8ffe1;
+  --color-text-muted: rgba(202, 255, 215, 0.62);
+  --color-accent: #91ffad;
+  --color-cyan: #79e7d7;
+  --color-warn: #f0d67a;
+  --shadow-hud: 0 0 24px rgba(117, 255, 164, 0.22);
+
+  --font-display:
+    "Avenir Next Condensed", "Arial Narrow", "DIN Condensed", system-ui,
+    sans-serif;
+  --font-body:
+    "Inter", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono:
+    "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
+
+  --stage-width: 1920px;
+  --stage-height: 1200px;
+
+  color: var(--color-text);
+  background: var(--color-void);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

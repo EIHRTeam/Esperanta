@@ -29,6 +29,20 @@
 2. 添加 `@chenglou/pretext` 前先确认是否允许联网安装依赖。
 3. 每完成一个阶段运行 `pnpm build`，发现问题立即修正。
 
+## 0.2 会话推进纪律
+
+每次 Codex / AI Coding Agent 会话最多只完成一个 Phase。可以阅读后续 Phase 以理解边界，但不得把后续实现提前塞进当前会话。
+
+每次会话必须细、慎、可验收：
+
+1. 先确认当前 Phase 的范围、依赖和现有代码状态。
+2. 只修改完成当前 Phase 必需的文件。
+3. 每完成当前 Phase 后运行对应命令，至少运行 `pnpm build`。
+4. 若发现后续 Phase 才应处理的问题，只记录为注意事项，不抢先实现。
+5. 会话结束前必须在对应 Phase 小节下写入：
+   - 本次会话总结。
+   - 后续会话要注意的事项。
+
 ---
 
 ## 1. 核心目标
@@ -851,6 +865,26 @@ pnpm build
 3. 没有远程资源依赖。
 4. 目录结构清晰。
 
+本次会话总结（2026-05-09）：
+
+1. 已检查 `package.json`，项目保持 React 19、Vite 8、TypeScript、pnpm 与 React Compiler 基线。
+2. 已检查 `vite.config.ts`，React Compiler 仍通过 `@rolldown/plugin-babel` 与 `reactCompilerPreset()` 接入。
+3. 已通过 `pnpm add @chenglou/pretext` 添加 `@chenglou/pretext`，并更新 `pnpm-lock.yaml`。
+4. 已建立 `src/app`、`src/components`、`src/hooks`、`src/lib`、`src/lib/text`、`src/styles`、`src/assets/bg`、`src/assets/hands`、`src/assets/hud` 与 `public/wallpaper` 基础目录。
+5. 已添加 `src/lib/layout.ts`，包含 `DESIGN` 与 `SAFE_AREA_16_9` 常量。
+6. 已将模板入口改为 `src/app/App.tsx` 与 `src/app/App.css`，页面显示 Esperanta 最小 HUD 校准舞台。
+7. 已添加 `src/styles/variables.css` 与 `src/styles/globals.css`，移除模板示例样式入口。
+8. 已运行 `pnpm build`，构建通过。
+9. 浏览器检查暂停前发现 Vite dev 预构建会让 React Compiler runtime 与 React DOM 命中不同 React 模块入口，已在 `vite.config.ts` 添加 `resolve.dedupe: ['react', 'react-dom']` 稳定 React 单例解析。该项按用户要求暂未继续做浏览器复验。
+
+后续会话注意事项：
+
+1. 下一次会话只推进 Phase 2，不要提前实现 Phase 3 之后的时钟数学、指针动画、DOM HUD 或 Canvas 特效。
+2. Phase 2 应把当前最小校准舞台继续拆成 `BackgroundLayer`、`useViewport` 与 `SafeFrame`，并保持 `App.tsx` 只做组合。
+3. 背景层必须使用原生 video / img，不要把背景绘制进 Canvas。
+4. 当前 `public/wallpaper` 只有占位目录，`project.json` 与 `preview.jpg` 留给 Phase 8。
+5. Phase 2 开始时建议先重启 dev server 并清理必要的 Vite 预构建缓存，确认 React 去重配置已经生效。
+
 ---
 
 ### Phase 2 — 背景层与 16:10 布局
@@ -876,6 +910,22 @@ pnpm build
 2. 16:9 核心区域可见。
 3. 背景视频自动播放、循环、静音。
 4. 视频失败时图片可显示。
+
+本次会话总结（2026-05-09）：
+
+1. 已实现 `src/components/BackgroundLayer/BackgroundLayer.tsx` 与样式文件，支持 `webm → mp4 → jpg → CSS placeholder` 的原生媒体 fallback；当前初版未接入实际背景图，因此默认显示本地深绿色 HUD 占位光场。
+2. 已实现 `src/hooks/useViewport.ts`，使用 `useSyncExternalStore` 订阅 viewport，resize 通过 `requestAnimationFrame` 合并，避免高频 React state 更新。
+3. 已扩展 `src/lib/layout.ts`，加入 `getCoverScale` 与 `getVisibleLogicalRect`，继续以 `1920 × 1200` 作为逻辑坐标。
+4. 已实现 `src/components/SafeFrame/SafeFrame.tsx` 与样式文件，使用 center + cover scale 布局，并提供默认关闭的 16:9 safe area 调试层；开发时可通过 `?safe-frame` 打开。
+5. 已改造 `src/app/App.tsx`，让 App 只组合 BackgroundLayer、SafeFrame 和 Phase 2 校准内容，未提前实现 Phase 3 之后的时钟数学、指针动画、DOM 时间大字或 Canvas 特效。
+6. 已运行 `pnpm lint` 与 `pnpm build`，均通过。
+7. 已用浏览器检查 `1920 × 1200` 与 `1920 × 1080`：16:10 scale 为 `1.000`，16:9 scale 为 `1.000` 且上下按 60 logical px 裁切，控制台无 warning/error。
+
+后续会话注意事项：
+
+1. Phase 3 再实现 `clockMath.ts`、`useClockTick.ts` 与时间格式化，不要把 tick 源散落进组件。
+2. 真实背景素材接入时，只需要给 `BackgroundLayer` 传入 `webm`、`mp4`、`jpg` 路径；继续保持背景为原生 video / img，不进入 Canvas。
+3. `?safe-frame` 只作为开发调试入口，发布前默认关闭即可。
 
 ---
 

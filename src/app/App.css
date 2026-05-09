@@ -1,0 +1,163 @@
+.appShell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-void);
+}
+
+.appShell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(216, 255, 225, 0.055) 0,
+    rgba(216, 255, 225, 0.055) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+.calibrationStage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 0 8%, rgba(121, 231, 215, 0.08) 8% 8.2%, transparent 8.2% 91.8%, rgba(121, 231, 215, 0.08) 91.8% 92%, transparent 92%),
+    linear-gradient(180deg, transparent 0 8%, rgba(240, 214, 122, 0.07) 8% 8.2%, transparent 8.2% 91.8%, rgba(240, 214, 122, 0.07) 91.8% 92%, transparent 92%),
+    linear-gradient(rgba(145, 255, 173, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145, 255, 173, 0.026) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  border: 1px solid var(--color-line);
+  box-shadow:
+    inset 0 0 0 1px rgba(145, 255, 173, 0.12),
+    inset 0 0 90px rgba(3, 24, 10, 0.95),
+    var(--shadow-hud);
+}
+
+.gridPlane {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at center, black 0 48%, transparent 78%);
+  opacity: 0.72;
+}
+
+.safeBand {
+  position: absolute;
+  left: 0;
+  top: 60px;
+  width: 100%;
+  height: 1080px;
+  border-top: 1px solid rgba(240, 214, 122, 0.14);
+  border-bottom: 1px solid rgba(240, 214, 122, 0.14);
+  background:
+    linear-gradient(90deg, rgba(240, 214, 122, 0.045), transparent 12% 88%, rgba(240, 214, 122, 0.045)),
+    radial-gradient(circle at center, rgba(145, 255, 173, 0.035), transparent 50%);
+  opacity: 0.74;
+}
+
+.scanFrame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 42px rgba(121, 231, 215, 0.08),
+    0 0 48px rgba(145, 255, 173, 0.12);
+}
+
+.scanFrame::before,
+.scanFrame::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(240, 214, 122, 0.28);
+  border-radius: 50%;
+}
+
+.scanFrame::after {
+  inset: 28%;
+  border-color: rgba(145, 255, 173, 0.34);
+}
+
+.brandBlock {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34%;
+  text-transform: uppercase;
+}
+
+.systemLine,
+.statusLine {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.9vw, 1rem);
+  letter-spacing: 0.14em;
+}
+
+.brandBlock h1 {
+  margin: 0.1em 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(4.4rem, 9vw, 11.5rem);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 14px rgba(145, 255, 173, 0.32),
+    0 0 36px rgba(121, 231, 215, 0.16);
+}
+
+.statusLine {
+  color: var(--color-warn);
+}
+
+.specList {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  display: grid;
+  gap: 18px;
+  min-width: 260px;
+  margin: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+}
+
+.specList div {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(145, 255, 173, 0.18);
+}
+
+.specList dt {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+}
+
+.specList dd {
+  margin: 0;
+  color: var(--color-cyan);
+  font-size: 1.06rem;
+  letter-spacing: 0.08em;
+  text-align: right;
+}

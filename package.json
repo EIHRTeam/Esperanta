@@ -3,7 +3,15 @@
   "version": "0.0.1",
   "productName": "Esperanta",
   "description": "A wallpaper inspired by Arknights Main Theme EP17",
-  "author": "Endfield Industries Human Resource Team <staff@eihrteam.org>",
+  "author": "u-00a0 <staff@eihrteam.org>",
+  "repository": "https://github.com/EIHRTeam/Esperanta",
+  "keywords": [
+    "esperanta",
+    "arknights",
+    "react",
+    "typescript",
+    "wallpaper"
+  ],
   "private": true,
   "type": "module",
   "scripts": {

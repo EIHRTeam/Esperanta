@@ -18,18 +18,49 @@ Esperanta 是一个 Wallpaper Engine Web 壁纸项目，目标是实现 4K 16:10
 
 ## 当前基线
 
-记录时间：2026-05-09。
+记录时间：2025-05-10。
 
 当前项目状态：
 
-1. 这是 Vite / React / TypeScript 模板项目。
-2. `package.json` 已包含 React 19、Vite 8、TypeScript 6、React Compiler 相关依赖。
-3. `vite.config.ts` 已通过 `@rolldown/plugin-babel` 与 `reactCompilerPreset()` 接入 React Compiler。
-4. 尚未添加 `@chenglou/pretext`。
-5. 入口仍是模板示例页面。
-6. 尚未建立最终目录结构。
-7. 尚未添加 Wallpaper Engine 的 `public/wallpaper/project.json` 与 `preview.jpg`。
-8. 当前目录不是 git 仓库；不要假设可以提交。
+1. Vite / React / TypeScript 项目，React Compiler 通过 `@rolldown/plugin-babel` 接入。
+2. `@chenglou/pretext` 已安装，待 Phase 6 接入。
+3. Phase 1-5 已完成：基础结构、BackgroundLayer、SafeFrame、时钟数学、tick 源、PNG 指针 overshoot 动画、DOM HUD 大字。
+4. 已迁移 ESLint → oxlint + oxfmt，配置 `.prettierignore`。
+5. 秒针使用分通道纹理重映射：仅 G 通道过 secondCurve LUT，R/B 直通。
+6. 分针/时针使用全通道线性曝光增益。
+7. `blur-sRGB.png` overlay 已临时禁用。
+
+## Chromium 目标版本
+
+**目标版本：Chromium 124.0.0.0**
+
+Wallpaper Engine Web 壁纸运行在嵌入式 Chromium 中，所有代码必须在该版本上正常工作。开发时应充分利用 Chromium 124 已支持的特性进行优化，但不得使用需要更高版本的功能。
+
+### 可用特性（Chrome ≤ 124）
+
+| 特性 | 最低版本 | 项目用途 |
+|------|----------|----------|
+| `color(display-p3 ...)` | 111 | 时钟指针 P3 广色域绿 |
+| Canvas 2D `colorSpace: "display-p3"` | 94 | Canvas 色彩空间 |
+| CSS `light-dark()` | 123 | 暂未使用，可用 |
+| CSS `@property` | 85 | 暂未使用，可用于动画 |
+| `@starting-style` | 117 | 暂未使用，过渡动画 |
+| View Transitions API | 111 | 暂未使用 |
+| Popover API | 114 | 暂未使用 |
+| CSS nesting（严格 `&` 语法） | 120 | 暂未使用，精简 CSS |
+| `Array.fromAsync` | 121 | 暂未使用 |
+| `Promise.withResolvers` | 119 | 暂未使用 |
+
+### 不可用特性（Chrome > 124）
+
+| 特性 | 需要版本 | 说明 |
+|------|----------|------|
+| CSS anchor positioning | 125 | 锚点定位不可用 |
+| CSS `field-sizing: content` | 127 | 自适应表单不可用 |
+| CSS `interpolate-size` | 127 | 动画尺寸插值不可用 |
+| CSS nesting（松弛语法） | 128 | 仅能用 `&` 前缀嵌套 |
+| `URL.parse()` | 126 | 仍需用 `try { new URL() }` |
+| `@view-transition` navigation | 126 | MPA 视图过渡不可用 |
 
 ## 技术栈
 

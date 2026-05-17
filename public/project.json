@@ -1,0 +1,37 @@
+{
+  "title": "Esperanta",
+  "type": "web",
+  "description": "A wallpaper inspired by Arknights Main Theme EP17",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "tags": ["Abstract", "Sci-Fi", "Clock"],
+  "visibility": "public",
+  "contentrating": "Everyone",
+  "localization": {
+    "zh-CN": {
+      "title": "Esperanta",
+      "description": "时钟动态壁纸，启发自明日方舟主线EP17"
+    },
+    "zh-TW": {
+      "title": "Esperanta",
+      "description": "時鐘動態桌布，啟發自明日方舟主線EP17"
+    },
+    "ja": {
+      "title": "Esperanta",
+      "description": "アークナイツのメインテーマEP17に触発された時計の壁紙です"
+    },
+    "ko": {
+      "title": "Esperanta",
+      "description": "명일방주 메인 테마 EP17에서 영감을 받아 제작한 움직이는 배경화면입니다"
+    }
+  },
+  "general": {
+    "properties": {
+      "schemecolor": {
+        "text": "UI Accent Color",
+        "type": "color",
+        "value": "0.129 0.588 0.952"
+      }
+    }
+  }
+}

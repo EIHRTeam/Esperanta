@@ -1,0 +1,46 @@
+name: Build & Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - name: Create tag from short commit hash
+        id: tag
+        run: |
+          SHORT_HASH=$(git rev-parse --short HEAD)
+          echo "tag=${SHORT_HASH}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${SHORT_HASH}"
+
+      - name: Package dist
+        run: |
+          cd dist
+          zip -r ../esperanta.zip .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: ${{ steps.tag.outputs.tag }}
+          files: esperanta.zip
+          generate_release_notes: true

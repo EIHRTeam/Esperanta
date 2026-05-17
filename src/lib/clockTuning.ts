@@ -30,7 +30,8 @@ export const DEFAULT_CLOCK_COLOR_SPACE: CanvasColorSpaceMode = "srgb";
 
 const DEFAULT_SECOND_CURVE: CurvePoint[] = [
   { input: 0, output: 0 },
-  { input: 59, output: 252 },
+  { input: 30, output: 128 },
+  { input: 56, output: 252 },
   { input: 255, output: 255 },
 ];
 
@@ -41,8 +42,8 @@ const DEFAULT_TUNING: ClockTuning = {
   colorSpace: DEFAULT_CLOCK_COLOR_SPACE,
   debug: false,
   secondCurve: DEFAULT_SECOND_CURVE,
-  minuteExposure: 1.85,
-  hourExposure: 1.55,
+  minuteExposure: 7.5,
+  hourExposure: 7.5,
   second: {
     durationMs: 420,
     overshootDeg: 0.5,

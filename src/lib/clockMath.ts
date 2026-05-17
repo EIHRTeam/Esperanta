@@ -16,6 +16,18 @@ export function getClockAngles(date: Date): ClockAngles {
   };
 }
 
+export function getContinuousClockAngles(date: Date): ClockAngles {
+  const seconds = date.getSeconds() + date.getMilliseconds() / 1000;
+  const minutes = date.getMinutes();
+  const hours = date.getHours() % 12;
+
+  return {
+    second: date.getSeconds() * 6,
+    minute: minutes * 6 + seconds * 0.1,
+    hour: hours * 30 + minutes * 0.5 + seconds * (0.5 / 60),
+  };
+}
+
 export function normalizeAngle(angle: number) {
   const normalized = angle % 360;
 

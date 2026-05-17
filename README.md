@@ -33,6 +33,7 @@ A Wallpaper Engine web wallpaper inspired by Arknights Main Theme EP17
 | Animation             | requestAnimationFrame + custom easing              |
 | Background            | Native `<video>` / `<img>` (never drawn to Canvas) |
 | Target Chromium       | 124.0.0.0 (Wallpaper Engine embedded browser)      |
+
 ## Development
 
 ```bash

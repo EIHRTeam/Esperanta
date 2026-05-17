@@ -34,7 +34,10 @@ function parseWallpaperProperties(properties: Record<string, unknown>): Partial<
     if (typeof val === "number") parsed.effectIntensity = Math.max(0, Math.min(1, val));
   }
 
-  if (typeof properties.backgroundBrightness === "object" && properties.backgroundBrightness != null) {
+  if (
+    typeof properties.backgroundBrightness === "object" &&
+    properties.backgroundBrightness != null
+  ) {
     const val = (properties.backgroundBrightness as { value?: number }).value;
     if (typeof val === "number") parsed.backgroundBrightness = Math.max(0, Math.min(1, val));
   }

@@ -38,29 +38,29 @@ Wallpaper Engine Web 壁纸运行在嵌入式 Chromium 中，所有代码必须�
 
 ### 可用特性（Chrome ≤ 124）
 
-| 特性 | 最低版本 | 项目用途 |
-|------|----------|----------|
-| `color(display-p3 ...)` | 111 | 时钟指针 P3 广色域绿 |
-| Canvas 2D `colorSpace: "display-p3"` | 94 | Canvas 色彩空间 |
-| CSS `light-dark()` | 123 | 暂未使用，可用 |
-| CSS `@property` | 85 | 暂未使用，可用于动画 |
-| `@starting-style` | 117 | 暂未使用，过渡动画 |
-| View Transitions API | 111 | 暂未使用 |
-| Popover API | 114 | 暂未使用 |
-| CSS nesting（严格 `&` 语法） | 120 | 暂未使用，精简 CSS |
-| `Array.fromAsync` | 121 | 暂未使用 |
-| `Promise.withResolvers` | 119 | 暂未使用 |
+| 特性                                 | 最低版本 | 项目用途             |
+| ------------------------------------ | -------- | -------------------- |
+| `color(display-p3 ...)`              | 111      | 时钟指针 P3 广色域绿 |
+| Canvas 2D `colorSpace: "display-p3"` | 94       | Canvas 色彩空间      |
+| CSS `light-dark()`                   | 123      | 暂未使用，可用       |
+| CSS `@property`                      | 85       | 暂未使用，可用于动画 |
+| `@starting-style`                    | 117      | 暂未使用，过渡动画   |
+| View Transitions API                 | 111      | 暂未使用             |
+| Popover API                          | 114      | 暂未使用             |
+| CSS nesting（严格 `&` 语法）         | 120      | 暂未使用，精简 CSS   |
+| `Array.fromAsync`                    | 121      | 暂未使用             |
+| `Promise.withResolvers`              | 119      | 暂未使用             |
 
 ### 不可用特性（Chrome > 124）
 
-| 特性 | 需要版本 | 说明 |
-|------|----------|------|
-| CSS anchor positioning | 125 | 锚点定位不可用 |
-| CSS `field-sizing: content` | 127 | 自适应表单不可用 |
-| CSS `interpolate-size` | 127 | 动画尺寸插值不可用 |
-| CSS nesting（松弛语法） | 128 | 仅能用 `&` 前缀嵌套 |
-| `URL.parse()` | 126 | 仍需用 `try { new URL() }` |
-| `@view-transition` navigation | 126 | MPA 视图过渡不可用 |
+| 特性                          | 需要版本 | 说明                       |
+| ----------------------------- | -------- | -------------------------- |
+| CSS anchor positioning        | 125      | 锚点定位不可用             |
+| CSS `field-sizing: content`   | 127      | 自适应表单不可用           |
+| CSS `interpolate-size`        | 127      | 动画尺寸插值不可用         |
+| CSS nesting（松弛语法）       | 128      | 仅能用 `&` 前缀嵌套        |
+| `URL.parse()`                 | 126      | 仍需用 `try { new URL() }` |
+| `@view-transition` navigation | 126      | MPA 视图过渡不可用         |
 
 ## 技术栈
 

@@ -1,18 +1,17 @@
 {
   "name": "esperanta",
   "version": "0.0.1",
-  "productName": "Esperanta",
+  "private": true,
   "description": "A wallpaper inspired by Arknights Main Theme EP17",
-  "author": "u-00a0 <staff@eihrteam.org>",
-  "repository": "https://github.com/EIHRTeam/Esperanta",
   "keywords": [
-    "esperanta",
     "arknights",
+    "esperanta",
     "react",
     "typescript",
     "wallpaper"
   ],
-  "private": true,
+  "author": "u-00a0 <staff@eihrteam.org>",
+  "repository": "https://github.com/EIHRTeam/Esperanta",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -40,5 +39,6 @@
     "oxlint": "^1.63.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.10"
-  }
+  },
+  "productName": "Esperanta"
 }

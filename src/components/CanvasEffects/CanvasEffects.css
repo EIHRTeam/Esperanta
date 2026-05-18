@@ -1,0 +1,9 @@
+.canvasEffects {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 1920px;
+  height: 1200px;
+  max-width: none;
+  pointer-events: none;
+}

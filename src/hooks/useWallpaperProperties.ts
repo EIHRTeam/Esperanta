@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 export type WallpaperSettings = {
   clockMode: "24h" | "12h";
   effectIntensity: number;
@@ -8,7 +10,19 @@ export type WallpaperSettings = {
   canvasQuality: "low" | "medium" | "high" | "ultra";
 };
 
-const DEFAULT_SETTINGS: WallpaperSettings = {
+type WallpaperProperty = {
+  value?: unknown;
+};
+
+declare global {
+  interface Window {
+    wallpaperPropertyListener?: {
+      applyUserProperties(properties: Record<string, WallpaperProperty>): void;
+    };
+  }
+}
+
+export const DEFAULT_WALLPAPER_SETTINGS: WallpaperSettings = {
   clockMode: "24h",
   effectIntensity: 1,
   backgroundBrightness: 1,
@@ -18,50 +32,44 @@ const DEFAULT_SETTINGS: WallpaperSettings = {
   canvasQuality: "medium",
 };
 
-let currentSettings: WallpaperSettings = { ...DEFAULT_SETTINGS };
+let currentSettings: WallpaperSettings = { ...DEFAULT_WALLPAPER_SETTINGS };
 const listeners = new Set<() => void>();
 
-function parseWallpaperProperties(properties: Record<string, unknown>): Partial<WallpaperSettings> {
+function parseWallpaperProperties(
+  properties: Record<string, WallpaperProperty>,
+): Partial<WallpaperSettings> {
   const parsed: Partial<WallpaperSettings> = {};
 
-  if (typeof properties.clockMode === "object" && properties.clockMode != null) {
-    const val = (properties.clockMode as { value?: string }).value;
-    if (val === "24h" || val === "12h") parsed.clockMode = val;
+  const clockMode = readPropertyValue(properties, "clockMode");
+  if (clockMode === "24h" || clockMode === "12h") parsed.clockMode = clockMode;
+
+  const effectIntensity = readPropertyValue(properties, "effectIntensity");
+  if (typeof effectIntensity === "number") parsed.effectIntensity = clamp(effectIntensity, 0, 1);
+
+  const backgroundBrightness = readPropertyValue(properties, "backgroundBrightness");
+  if (typeof backgroundBrightness === "number") {
+    parsed.backgroundBrightness = clamp(backgroundBrightness, 0.25, 1.25);
   }
 
-  if (typeof properties.effectIntensity === "object" && properties.effectIntensity != null) {
-    const val = (properties.effectIntensity as { value?: number }).value;
-    if (typeof val === "number") parsed.effectIntensity = Math.max(0, Math.min(1, val));
+  const scanlineIntensity = readPropertyValue(properties, "scanlineIntensity");
+  if (typeof scanlineIntensity === "number") {
+    parsed.scanlineIntensity = clamp(scanlineIntensity, 0, 1);
   }
 
+  const showDate = readPropertyValue(properties, "showDate");
+  if (typeof showDate === "boolean") parsed.showDate = showDate;
+
+  const showDigitalTime = readPropertyValue(properties, "showDigitalTime");
+  if (typeof showDigitalTime === "boolean") parsed.showDigitalTime = showDigitalTime;
+
+  const canvasQuality = readPropertyValue(properties, "canvasQuality");
   if (
-    typeof properties.backgroundBrightness === "object" &&
-    properties.backgroundBrightness != null
+    canvasQuality === "low" ||
+    canvasQuality === "medium" ||
+    canvasQuality === "high" ||
+    canvasQuality === "ultra"
   ) {
-    const val = (properties.backgroundBrightness as { value?: number }).value;
-    if (typeof val === "number") parsed.backgroundBrightness = Math.max(0, Math.min(1, val));
-  }
-
-  if (typeof properties.scanlineIntensity === "object" && properties.scanlineIntensity != null) {
-    const val = (properties.scanlineIntensity as { value?: number }).value;
-    if (typeof val === "number") parsed.scanlineIntensity = Math.max(0, Math.min(1, val));
-  }
-
-  if (typeof properties.showDate === "object" && properties.showDate != null) {
-    const val = (properties.showDate as { value?: boolean }).value;
-    if (typeof val === "boolean") parsed.showDate = val;
-  }
-
-  if (typeof properties.showDigitalTime === "object" && properties.showDigitalTime != null) {
-    const val = (properties.showDigitalTime as { value?: boolean }).value;
-    if (typeof val === "boolean") parsed.showDigitalTime = val;
-  }
-
-  if (typeof properties.canvasQuality === "object" && properties.canvasQuality != null) {
-    const val = (properties.canvasQuality as { value?: string }).value;
-    if (val === "low" || val === "medium" || val === "high" || val === "ultra") {
-      parsed.canvasQuality = val;
-    }
+    parsed.canvasQuality = canvasQuality;
   }
 
   return parsed;
@@ -70,6 +78,11 @@ function parseWallpaperProperties(properties: Record<string, unknown>): Partial<
 export function applyWallpaperSettings(partial: Partial<WallpaperSettings>) {
   const prev = currentSettings;
   currentSettings = { ...prev, ...partial };
+
+  if (isSameSettings(prev, currentSettings)) {
+    return;
+  }
+
   listeners.forEach((fn) => fn());
 }
 
@@ -84,12 +97,39 @@ export function subscribeWallpaperSettings(listener: () => void) {
   };
 }
 
+export function useWallpaperProperties() {
+  return useSyncExternalStore(
+    subscribeWallpaperSettings,
+    getWallpaperSettings,
+    getWallpaperSettings,
+  );
+}
+
 if (typeof window !== "undefined") {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).wallpaperPropertyListener = {
-    applyUserProperties(properties: Record<string, unknown>) {
+  window.wallpaperPropertyListener = {
+    applyUserProperties(properties: Record<string, WallpaperProperty>) {
       const partial = parseWallpaperProperties(properties);
       applyWallpaperSettings(partial);
     },
   };
+}
+
+function readPropertyValue(properties: Record<string, WallpaperProperty>, name: string) {
+  return properties[name]?.value;
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function isSameSettings(previous: WallpaperSettings, next: WallpaperSettings) {
+  return (
+    previous.clockMode === next.clockMode &&
+    previous.effectIntensity === next.effectIntensity &&
+    previous.backgroundBrightness === next.backgroundBrightness &&
+    previous.scanlineIntensity === next.scanlineIntensity &&
+    previous.showDate === next.showDate &&
+    previous.showDigitalTime === next.showDigitalTime &&
+    previous.canvasQuality === next.canvasQuality
+  );
 }

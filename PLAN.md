@@ -20,7 +20,7 @@
 4. 尚未添加 `@chenglou/pretext`。
 5. 尚未建立 `src/app`、`src/components`、`src/hooks`、`src/lib`、`src/styles` 等目标目录结构。
 6. 当前静态资源只有模板资产：`src/assets/hero.png`、`react.svg`、`vite.svg`、`public/icons.svg`、`public/favicon.svg`。
-7. 尚未添加 Wallpaper Engine 所需的 `public/wallpaper/project.json` 和 `preview.jpg`。
+7. 尚未添加 Wallpaper Engine 所需的 `public/project.json` 和 `preview.jpg`。
 8. 当前目录不是 git 仓库，提交顺序仅作为后续版本控制建议。
 
 下一步执行目标：
@@ -236,9 +236,8 @@ src/
 
 ```txt
 public/
-  wallpaper/
-    project.json
-    preview.jpg
+  project.json
+  preview.jpg
 ```
 
 ---
@@ -869,7 +868,7 @@ pnpm build
 1. 已检查 `package.json`，项目保持 React 19、Vite 8、TypeScript、pnpm 与 React Compiler 基线。
 2. 已检查 `vite.config.ts`，React Compiler 仍通过 `@rolldown/plugin-babel` 与 `reactCompilerPreset()` 接入。
 3. 已通过 `pnpm add @chenglou/pretext` 添加 `@chenglou/pretext`，并更新 `pnpm-lock.yaml`。
-4. 已建立 `src/app`、`src/components`、`src/hooks`、`src/lib`、`src/lib/text`、`src/styles`、`src/assets/bg`、`src/assets/hands`、`src/assets/hud` 与 `public/wallpaper` 基础目录。
+4. 已建立 `src/app`、`src/components`、`src/hooks`、`src/lib`、`src/lib/text`、`src/styles`、`src/assets/bg`、`src/assets/hands` 与 `src/assets/hud` 基础目录。
 5. 已添加 `src/lib/layout.ts`，包含 `DESIGN` 与 `SAFE_AREA_16_9` 常量。
 6. 已将模板入口改为 `src/app/App.tsx` 与 `src/app/App.css`，页面显示 Esperanta 最小 HUD 校准舞台。
 7. 已添加 `src/styles/variables.css` 与 `src/styles/globals.css`，移除模板示例样式入口。
@@ -881,7 +880,7 @@ pnpm build
 1. 下一次会话只推进 Phase 2，不要提前实现 Phase 3 之后的时钟数学、指针动画、DOM HUD 或 Canvas 特效。
 2. Phase 2 应把当前最小校准舞台继续拆成 `BackgroundLayer`、`useViewport` 与 `SafeFrame`，并保持 `App.tsx` 只做组合。
 3. 背景层必须使用原生 video / img，不要把背景绘制进 Canvas。
-4. 当前 `public/wallpaper` 只有占位目录，`project.json` 与 `preview.jpg` 留给 Phase 8。
+4. `project.json` 与 `preview.jpg` 留给 Phase 8。
 5. Phase 2 开始时建议先重启 dev server 并清理必要的 Vite 预构建缓存，确认 React 去重配置已经生效。
 
 ---
@@ -1069,7 +1068,7 @@ pnpm build
 
 任务：
 
-1. 添加 `public/wallpaper/project.json`。
+1. 添加 `public/project.json`。
 2. 添加 `preview.jpg` 占位或真实预览图。
 3. 确认构建产物路径相对可用。
 4. 确认无外部网络请求。

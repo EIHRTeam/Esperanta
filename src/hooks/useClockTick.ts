@@ -10,17 +10,39 @@ export function useClockTick() {
   useEffect(() => {
     let timeoutId = 0;
 
+    function clearScheduledTick() {
+      if (timeoutId !== 0) {
+        window.clearTimeout(timeoutId);
+        timeoutId = 0;
+      }
+    }
+
     function scheduleNextTick() {
+      if (document.hidden) {
+        return;
+      }
+
       timeoutId = window.setTimeout(() => {
         setDate(new Date());
         scheduleNextTick();
       }, getDelayToNextSecond(new Date()));
     }
 
+    function handleVisibilityChange() {
+      clearScheduledTick();
+
+      if (!document.hidden) {
+        setDate(new Date());
+        scheduleNextTick();
+      }
+    }
+
     scheduleNextTick();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
-      window.clearTimeout(timeoutId);
+      clearScheduledTick();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 

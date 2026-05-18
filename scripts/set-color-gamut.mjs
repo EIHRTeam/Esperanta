@@ -91,13 +91,16 @@ async function updateBlurImport(mode) {
   const relativePath = "src/app/App.tsx";
   let content = await readProjectFile(relativePath);
   const blurAsset = mode === "display-p3" ? "blur.png" : "blur-sRGB.png";
+  const blurImportPattern =
+    /^(\s*\/\/\s*)?import blurOverlay from ["']\.\.\/assets\/blur(?:-sRGB)?\.png["'];?/m;
 
-  content = replaceRequired(
-    content,
-    /import blurOverlay from '\.\.\/assets\/blur(?:-sRGB)?\.png'/,
-    `import blurOverlay from '../assets/${blurAsset}'`,
-    relativePath,
-    "blur overlay import",
+  if (!blurImportPattern.test(content)) {
+    return;
+  }
+
+  content = content.replace(
+    blurImportPattern,
+    (_, commentPrefix = "") => `${commentPrefix}import blurOverlay from "../assets/${blurAsset}";`,
   );
 
   await writeProjectFile(relativePath, content);
@@ -121,8 +124,8 @@ async function updateClockColorSpace(mode) {
 
   content = replaceRequired(
     content,
-    /export const DEFAULT_CLOCK_COLOR_SPACE: CanvasColorSpaceMode = '(?:srgb|display-p3)'/,
-    `export const DEFAULT_CLOCK_COLOR_SPACE: CanvasColorSpaceMode = '${mode}'`,
+    /export const DEFAULT_CLOCK_COLOR_SPACE: CanvasColorSpaceMode = ["'](?:srgb|display-p3)["']/,
+    `export const DEFAULT_CLOCK_COLOR_SPACE: CanvasColorSpaceMode = "${mode}"`,
     relativePath,
     "clock canvas color space",
   );
@@ -196,15 +199,35 @@ const placeholderBackground = {
   srgb: [
     "    radial-gradient(circle at 50% 48%, rgba(24, 95, 56, 0.48), transparent 34%),",
     "    radial-gradient(circle at 50% 50%, rgba(121, 231, 215, 0.09), transparent 25%),",
-    "    linear-gradient(115deg, transparent 0 42%, rgba(145, 255, 173, 0.075) 42% 42.15%, transparent 42.15% 100%),",
-    "    linear-gradient(245deg, transparent 0 45%, rgba(240, 214, 122, 0.055) 45% 45.12%, transparent 45.12% 100%),",
+    "    linear-gradient(",
+    "      115deg,",
+    "      transparent 0 42%,",
+    "      rgba(145, 255, 173, 0.075) 42% 42.15%,",
+    "      transparent 42.15% 100%",
+    "    ),",
+    "    linear-gradient(",
+    "      245deg,",
+    "      transparent 0 45%,",
+    "      rgba(240, 214, 122, 0.055) 45% 45.12%,",
+    "      transparent 45.12% 100%",
+    "    ),",
     "    #020805;",
   ].join("\n"),
   "display-p3": [
     "    radial-gradient(circle at 50% 48%, color(display-p3 0.094 0.373 0.22 / 0.48), transparent 34%),",
     "    radial-gradient(circle at 50% 50%, color(display-p3 0.475 0.906 0.843 / 0.09), transparent 25%),",
-    "    linear-gradient(115deg, transparent 0 42%, color(display-p3 0.569 1 0.678 / 0.075) 42% 42.15%, transparent 42.15% 100%),",
-    "    linear-gradient(245deg, transparent 0 45%, color(display-p3 0.941 0.839 0.478 / 0.055) 45% 45.12%, transparent 45.12% 100%),",
+    "    linear-gradient(",
+    "      115deg,",
+    "      transparent 0 42%,",
+    "      color(display-p3 0.569 1 0.678 / 0.075) 42% 42.15%,",
+    "      transparent 42.15% 100%",
+    "    ),",
+    "    linear-gradient(",
+    "      245deg,",
+    "      transparent 0 45%,",
+    "      color(display-p3 0.941 0.839 0.478 / 0.055) 45% 45.12%,",
+    "      transparent 45.12% 100%",
+    "    ),",
     "    color(display-p3 0.008 0.031 0.02);",
   ].join("\n"),
 };

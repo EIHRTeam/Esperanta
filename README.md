@@ -47,7 +47,7 @@ pnpm preview   # Preview production build
 
 1. Run `pnpm build`
 2. Copy the entire `dist/` folder into Wallpaper Engine's web wallpaper directory
-3. Ensure `public/wallpaper/project.json` and `preview.jpg` are present
+3. Ensure `dist/project.json` and `dist/preview.jpg` are present
 4. Select "Esperanta" from Wallpaper Engine's wallpaper list
 
 The wallpaper runs fully offline — no internet connection required after installation.
@@ -71,7 +71,8 @@ src/
     text/             # Pretext wrapper — layout, cache, draw
   styles/             # CSS variables, global reset
 public/
-  wallpaper/          # Wallpaper Engine project.json + preview
+  project.json        # Wallpaper Engine metadata and user properties
+  preview.jpg         # Wallpaper Engine preview image
 ```
 
 ## Credits

@@ -31,6 +31,60 @@
         "text": "UI Accent Color",
         "type": "color",
         "value": "0.129 0.588 0.952"
+      },
+      "clockMode": {
+        "text": "Clock Mode",
+        "type": "combo",
+        "value": "24h",
+        "options": [
+          { "label": "24-hour", "value": "24h" },
+          { "label": "12-hour", "value": "12h" }
+        ]
+      },
+      "effectIntensity": {
+        "text": "HUD Intensity",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "backgroundBrightness": {
+        "text": "Background Brightness",
+        "type": "slider",
+        "value": 1,
+        "min": 0.25,
+        "max": 1.25,
+        "step": 0.01
+      },
+      "scanlineIntensity": {
+        "text": "Scanline Intensity",
+        "type": "slider",
+        "value": 0.5,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "showDate": {
+        "text": "Show Date",
+        "type": "bool",
+        "value": true
+      },
+      "showDigitalTime": {
+        "text": "Show Digital Time",
+        "type": "bool",
+        "value": true
+      },
+      "canvasQuality": {
+        "text": "Canvas Quality",
+        "type": "combo",
+        "value": "medium",
+        "options": [
+          { "label": "Low", "value": "low" },
+          { "label": "Medium", "value": "medium" },
+          { "label": "High", "value": "high" },
+          { "label": "Ultra", "value": "ultra" }
+        ]
       }
     }
   }

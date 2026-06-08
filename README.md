@@ -79,7 +79,7 @@ public/
 
 Inspired by Arknights Main Theme EP17.
 
-Designed by [TO BE FILLED].
+Designed by [tomo](https://www.xiaohongshu.com/user/profile/670f7513000000001d030d3c).
 
 Animated by [u202f](https://github.com/u-00a0).
 
